@@ -537,7 +537,3 @@ Important notes:
 - if all void points have the same raw density or the same raw mean betweenness, that normalized metric resolves to `0.5` for all of them
 - if all void points have the same `population_density_per_ha`, `demographics_score` resolves to `0.5` for all of them
 - if all void points have the same `poi_count` or the same `shannon_diversity`, that normalized activity sub-score resolves to `0.5` for all of them
-
-## Why the old code was wrong
-
-The old scripts computed a new square around the cell center from `zoom` and `size`. That means the downloaded image bounds were not the same as the CSV cell bounds, so the OSM mask and the exported polygons were shifted relative to the real grid.
