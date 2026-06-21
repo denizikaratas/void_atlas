@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vacant-lot-pipeline"
+version = "0.1.0"
+description = "Exact-bounds Google imagery and OSM mask preparation for vacant-lot analysis."
+requires-python = ">=3.10"
+dependencies = [
+  "geopandas>=1.0.1",
+  "mistralai>=1.9.0",
+  "networkx>=3.0",
+  "numpy>=1.24.0",
+  "osmnx>=2.0.0",
+  "overturemaps>=0.17.0",
+  "Pillow>=11.0.0",
+  "pyproj>=3.7.0",
+  "python-dotenv>=1.0.1",
+  "rasterio>=1.4.0",
+  "requests>=2.32.0",
+]
+
+[project.scripts]
+analyze-masked-images = "vacant_lot_pipeline.analyze:main"
+fetch-and-mask = "vacant_lot_pipeline.pipeline:main"
+export-results-geojson = "vacant_lot_pipeline.export:main"
+score-void-accessibility = "vacant_lot_pipeline.accessibility:main"
+stitch-grid-map = "vacant_lot_pipeline.mosaic:main"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
